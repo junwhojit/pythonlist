@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>준후쌤과 하는 파이썬 - 행과 열 마스터!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Gaegu', 'Nanum Gothic', sans-serif;
+            background-color: #f0fdf4;
+        }
+        .code-font {
+            font-family: 'Nanum Gothic Coding', monospace;
+        }
+        .bounce-custom {
+            animation: bounce-custom 1s infinite;
+        }
+        @keyframes bounce-custom {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-emerald-500 text-white py-4 px-6 shadow-md">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold flex items-center gap-2 tracking-wider">
+                <i data-lucide="layout-grid" class="w-8 h-8"></i>
+                준후쌤과 하는 파이썬: 행과 열 마스터! 🐍
+            </h1>
+            <div class="flex gap-4 text-lg">
+                <span id="score-display" class="bg-emerald-600 px-4 py-1.5 rounded-full font-bold flex items-center gap-2">
+                    <i data-lucide="star" class="w-5 h-5 fill-yellow-300 stroke-yellow-300"></i>
+                    점수: <span id="score-value">0</span>점
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-4xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
+        
+        <!-- Mode Selector -->
+        <div class="flex justify-center gap-4">
+            <button id="btn-mode-learn" class="px-6 py-3 rounded-2xl font-bold text-xl shadow-md transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2 bg-emerald-100 text-emerald-800 border-2 border-emerald-300 active-mode" onclick="switchMode('learn')">
+                <i data-lucide="book-open" class="w-5 h-5"></i> 기초 개념 배우기
+            </button>
+            <button id="btn-mode-quiz1" class="px-6 py-3 rounded-2xl font-bold text-xl shadow-md transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-50 border border-slate-200" onclick="switchMode('quiz1')">
+                <i data-lucide="pointer" class="w-5 h-5"></i> 칸 선택하기!
+            </button>
+            <button id="btn-mode-quiz2" class="px-6 py-3 rounded-2xl font-bold text-xl shadow-md transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-50 border border-slate-200" onclick="switchMode('quiz2')">
+                <i data-lucide="keyboard" class="w-5 h-5"></i> 주소 채우기!
+            </button>
+        </div>
+
+        <!-- 1. LEARN MODE -->
+        <section id="panel-learn" class="bg-white p-6 rounded-3xl shadow-lg border border-emerald-100 flex flex-col gap-6">
+            <h2 class="text-2xl font-bold text-emerald-700 flex items-center gap-2 border-b-2 border-emerald-100 pb-2">
+                <i data-lucide="graduation-cap" class="w-7 h-7"></i> 
+                파이썬 리스트의 행(Row)과 열(Column)이란?
+            </h2>
+            
+            <p class="text-xl leading-relaxed text-slate-600">
+                파이썬에서 리스트 안에 또 리스트를 넣으면 바둑판 모양의 <strong class="text-emerald-600">2차원 리스트</strong>를 만들 수 있어요! <br>
+                이때 가장 헷갈리는 것이 바로 <strong class="text-indigo-600">행(Row)</strong>과 <strong class="text-amber-600">열(Column)</strong>의 순서랍니다. 준후쌤과 함께 쉽게 배워봐요!
+            </p>
+
+            <!-- Concept Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Row Info -->
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute right-2 top-2 text-indigo-200">
+                        <i data-lucide="arrow-right" class="w-16 h-16"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-2 flex items-center gap-2">
+                        <span class="bg-indigo-600 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm">1</span>
+                        행 (Row, 가로줄)
+                    </h3>
+                    <p class="text-lg text-indigo-900 leading-relaxed">
+                        아파트의 <strong class="text-xl">"층"</strong>과 같아요!<br>
+                        파이썬 리스트 식에서 <strong class="text-indigo-700 code-font text-xl">첫 번째 대괄호 s[행]</strong>에 들어갑니다.
+                        <br><span class="text-sm text-indigo-600">(맨 윗줄이 0층, 그 아래가 1층...)</span>
+                    </p>
+                </div>
+
+                <!-- Column Info -->
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute right-2 top-2 text-amber-200">
+                        <i data-lucide="arrow-down" class="w-16 h-16"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-amber-700 mb-2 flex items-center gap-2">
+                        <span class="bg-amber-500 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm">2</span>
+                        열 (Column, 세로줄)
+                    </h3>
+                    <p class="text-lg text-amber-900 leading-relaxed">
+                        아파트의 <strong class="text-xl">"호수" (몇 번째 방)</strong>와 같아요!<br>
+                        파이썬 리스트 식에서 <strong class="text-amber-600 code-font text-xl">두 번째 대괄호 s[행][열]</strong>에 들어갑니다.
+                        <br><span class="text-sm text-amber-600">(맨 왼쪽 칸이 0번 방, 그 옆이 1번 방...)</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interative Visualizer Intro -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mt-2">
+                <h4 class="text-xl font-bold text-slate-700 mb-3 text-center">👇 아래 바둑판의 칸에 마우스를 올려보세요! 어떻게 주소가 바뀌는지 확인해봐요!</h4>
+                
+                <!-- Demo Coordinate Info -->
+                <div class="flex justify-center gap-6 mb-4 text-2xl font-bold">
+                    <div class="px-4 py-2 bg-indigo-100 border border-indigo-200 rounded-xl text-indigo-800">
+                        행 (가로줄 번호): <span id="demo-row-idx" class="text-3xl">0</span>
+                    </div>
+                    <div class="px-4 py-2 bg-amber-100 border border-amber-200 rounded-xl text-amber-800">
+                        열 (세로줄 번호): <span id="demo-col-idx" class="text-3xl">0</span>
+                    </div>
+                </div>
+
+                <div class="text-center mb-6">
+                    <span class="text-xl text-slate-500 mr-2">파이썬 코드로는?</span>
+                    <span class="code-font text-3xl font-bold bg-slate-800 text-emerald-400 px-6 py-2 rounded-xl inline-block shadow-inner">
+                        s<span id="demo-code-row" class="text-indigo-400">[0]</span><span id="demo-code-col" class="text-amber-400">[0]</span>
+                    </span>
+                </div>
+
+                <!-- Interactive Grid -->
+                <div class="flex justify-center overflow-x-auto py-2">
+                    <div class="grid grid-cols-6 gap-2 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm" style="min-width: 480px;">
+                        
+                        <!-- Top Header (Col Indices) -->
+                        <div></div> <!-- empty top-left cell -->
+                        <div class="text-center font-bold text-amber-600 text-lg">열 [0]</div>
+                        <div class="text-center font-bold text-amber-600 text-lg">열 [1]</div>
+                        <div class="text-center font-bold text-amber-600 text-lg">열 [2]</div>
+                        <div class="text-center font-bold text-amber-600 text-lg">열 [3]</div>
+                        <div class="text-center font-bold text-amber-600 text-lg">열 [4]</div>
+
+                        <!-- Row 0 -->
+                        <div class="flex items-center justify-end font-bold text-indigo-600 text-lg pr-2">행 [0]</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="0" data-col="0">🍎</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="0" data-col="1">🍌</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="0" data-col="2">🍇</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="0" data-col="3">🍒</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="0" data-col="4">🍑</div>
+
+                        <!-- Row 1 -->
+                        <div class="flex items-center justify-end font-bold text-indigo-600 text-lg pr-2">행 [1]</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="1" data-col="0">🦁</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="1" data-col="1">🐯</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="1" data-col="2">🐰</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="1" data-col="3">🦊</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="1" data-col="4">🐻</div>
+
+                        <!-- Row 2 -->
+                        <div class="flex items-center justify-end font-bold text-indigo-600 text-lg pr-2">행 [2]</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="2" data-col="0">🚗</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="2" data-col="1">🚌</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="2" data-col="2">🚒</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="2" data-col="3">🚓</div>
+                        <div class="demo-cell h-14 bg-slate-100 hover:bg-emerald-200 border border-slate-300 rounded-xl flex items-center justify-center font-bold text-xl cursor-pointer transition-colors" data-row="2" data-col="4">🚲</div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ready for game card -->
+            <div class="bg-emerald-500 text-white rounded-2xl p-5 text-center mt-2 flex flex-col items-center gap-3">
+                <h3 class="text-2xl font-bold">🎓 개념을 완전히 익혔나요?</h3>
+                <p class="text-lg">이제 준후쌤이 준비한 퀴즈 게임을 풀면서 실력을 테스트해봐요!</p>
+                <button class="bg-white text-emerald-700 font-bold px-6 py-3 rounded-full shadow hover:bg-yellow-100 transition-colors text-xl" onclick="switchMode('quiz1')">
+                    게임 시작하러 가기 🚀
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. QUIZ MODE 1: CHOOSE GRID (칸 선택하기) -->
+        <section id="panel-quiz1" class="hidden bg-white p-6 rounded-3xl shadow-lg border border-indigo-100 flex flex-col gap-6">
+            <div class="flex justify-between items-center border-b-2 border-indigo-100 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-700 flex items-center gap-2">
+                    <i data-lucide="help-circle" class="w-7 h-7"></i> 
+                    미션: 올바른 칸을 찾아서 클릭하세요!
+                </h2>
+                <span class="text-indigo-600 font-bold bg-indigo-50 px-3 py-1 rounded-full text-lg">
+                    문제 <span id="q1-num">1</span>/10
+                </span>
+            </div>
+
+            <!-- Question Box -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-6 text-center shadow-inner">
+                <p class="text-xl text-slate-600 mb-2">아래의 파이썬 리스트 식에 알맞은 요소를 클릭해 주세요!</p>
+                <div class="flex justify-center items-center gap-4">
+                    <span class="code-font text-4xl font-extrabold bg-slate-800 text-emerald-400 px-8 py-3 rounded-2xl shadow-md tracking-wider">
+                        s<span id="q1-target-row" class="text-indigo-400">[0]</span><span id="q1-target-col" class="text-amber-400">[0]</span>
+                    </span>
+                    <span class="text-3xl font-bold">을(를) 찾으세요!</span>
+                </div>
+                <!-- Mini Explainer Tip -->
+                <p class="text-md text-indigo-600 mt-3 font-semibold">
+                    💡 힌트: 앞의 대괄호 <span class="bg-indigo-100 px-1.5 rounded text-indigo-800 font-bold">[행]</span>은 0부터 세어 내려가는 가로줄, 뒤의 <span class="bg-amber-100 px-1.5 rounded text-amber-800 font-bold">[열]</span>은 왼쪽부터 세는 세로줄이에요!
+                </p>
+            </div>
+
+            <!-- Interactive Grid for Quiz 1 (Headers removed for higher difficulty) -->
+            <div class="flex justify-center overflow-x-auto py-2">
+                <div class="grid grid-cols-5 gap-3 bg-slate-50 p-6 rounded-2xl border-2 border-indigo-100 shadow-inner max-w-md w-full" style="min-width: 320px;">
+                    
+                    <!-- Row 0 -->
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="0" data-col="0">🍎</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="0" data-col="1">🍌</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="0" data-col="2">🍇</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="0" data-col="3">🍒</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="0" data-col="4">🍑</button>
+
+                    <!-- Row 1 -->
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="1" data-col="0">🦁</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="1" data-col="1">🐯</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="1" data-col="2">🐰</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="1" data-col="3">🦊</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="1" data-col="4">🐻</button>
+
+                    <!-- Row 2 -->
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="2" data-col="0">🚗</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="2" data-col="1">🚌</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="2" data-col="2">🚒</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="2" data-col="3">🚓</button>
+                    <button class="q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105" data-row="2" data-col="4">🚲</button>
+                </div>
+            </div>
+
+            <!-- Feedback Alert Zone -->
+            <div id="q1-feedback" class="hidden text-center text-2xl font-bold py-3 rounded-2xl transition-all">
+                여기에 피드백 표시
+            </div>
+        </section>
+
+        <!-- 3. QUIZ MODE 2: FILL INDICES (주소 채우기) -->
+        <section id="panel-quiz2" class="hidden bg-white p-6 rounded-3xl shadow-lg border border-amber-100 flex flex-col gap-6">
+            <div class="flex justify-between items-center border-b-2 border-amber-100 pb-2">
+                <h2 class="text-2xl font-bold text-amber-700 flex items-center gap-2">
+                    <i data-lucide="help-circle" class="w-7 h-7"></i> 
+                    미션: 반짝이는 요소의 주소(인덱스)를 맞춰라!
+                </h2>
+                <span class="text-amber-600 font-bold bg-amber-50 px-3 py-1 rounded-full text-lg">
+                    문제 <span id="q2-num">1</span>/10
+                </span>
+            </div>
+
+            <!-- Question Box with Blank -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center shadow-inner">
+                <p class="text-xl text-slate-600 mb-3">그리드에서 반짝이는 <strong id="q2-target-item" class="text-2xl text-amber-600 animate-pulse bg-white px-3 py-1.5 rounded-lg border border-amber-200">?</strong> 의 올바른 인덱스는 무엇일까요?</p>
+                
+                <!-- Display Formula with Blanks -->
+                <div class="flex flex-wrap justify-center items-center gap-3 text-3xl font-bold">
+                    <span class="code-font text-slate-700">s</span>
+                    <!-- Row Blank -->
+                    <div class="relative">
+                        <span class="text-sm absolute -top-5 left-1/2 -translate-x-1/2 text-indigo-600 font-semibold">행</span>
+                        <select id="q2-input-row" class="bg-indigo-100 border-2 border-indigo-400 text-indigo-800 rounded-xl px-4 py-2 text-2xl font-bold cursor-pointer hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">행 선택</option>
+                            <option value="0">[0]</option>
+                            <option value="1">[1]</option>
+                            <option value="2">[2]</option>
+                        </select>
+                    </div>
+                    <!-- Col Blank -->
+                    <div class="relative">
+                        <span class="text-sm absolute -top-5 left-1/2 -translate-x-1/2 text-amber-600 font-semibold">열</span>
+                        <select id="q2-input-col" class="bg-amber-100 border-2 border-amber-400 text-amber-800 rounded-xl px-4 py-2 text-2xl font-bold cursor-pointer hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="">열 선택</option>
+                            <option value="0">[0]</option>
+                            <option value="1">[1]</option>
+                            <option value="2">[2]</option>
+                            <option value="3">[3]</option>
+                            <option value="4">[4]</option>
+                        </select>
+                    </div>
+
+                    <button onclick="checkQuiz2Answer()" class="ml-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-md transition-all text-xl">
+                        정답 확인! ✔️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz 2 Grid View (Read-only, Headers removed for higher difficulty) -->
+            <div class="flex justify-center overflow-x-auto py-2">
+                <div class="grid grid-cols-5 gap-3 bg-slate-50 p-6 rounded-2xl border-2 border-amber-100 shadow-inner max-w-md w-full" style="min-width: 320px;">
+                    <!-- Row 0 -->
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="0" data-col="0">🍎</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="0" data-col="1">🍌</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="0" data-col="2">🍇</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="0" data-col="3">🍒</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="0" data-col="4">🍑</div>
+
+                    <!-- Row 1 -->
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="1" data-col="0">🦁</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="1" data-col="1">🐯</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="1" data-col="2">🐰</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="1" data-col="3">🦊</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="1" data-col="4">🐻</div>
+
+                    <!-- Row 2 -->
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="2" data-col="0">🚗</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="2" data-col="1">🚌</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="2" data-col="2">🚒</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="2" data-col="3">🚓</div>
+                    <div class="q2-cell h-16 bg-white border border-slate-200 rounded-2xl flex items-center justify-center font-bold text-3xl" data-row="2" data-col="4">🚲</div>
+                </div>
+            </div>
+
+            <!-- Feedback Zone -->
+            <div id="q2-feedback" class="hidden text-center text-2xl font-bold py-3 rounded-2xl transition-all">
+                여기에 피드백 표시
+            </div>
+        </section>
+
+        <!-- SCORE REPORT / GAME OVER MODAL -->
+        <section id="panel-gameover" class="hidden bg-white p-8 rounded-3xl shadow-xl border border-yellow-200 flex flex-col items-center gap-6 text-center">
+            <div class="text-6xl animate-bounce">🎉🏆🎊</div>
+            <h2 class="text-3xl font-bold text-slate-800">축하합니다! 미션 완료!</h2>
+            <p class="text-2xl text-slate-600 leading-relaxed">
+                행(Row)과 열(Column) 퀴즈의 최종 점수입니다! <br>
+                <strong class="text-emerald-500 font-extrabold text-4xl block my-3"><span id="final-score">0</span>점 / 100점</strong>
+                인덱스를 찾는 재미에 확실히 익숙해졌을 거예요!
+            </p>
+
+            <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-5 max-w-md w-full">
+                <h3 class="font-bold text-xl text-yellow-800 mb-2">꼭 기억해요! 💡</h3>
+                <ul class="text-left text-lg text-yellow-900 space-y-2 list-disc pl-5">
+                    <li>인덱스는 1이 아니라 <strong class="text-red-500">0</strong>부터 시작해요.</li>
+                    <li><strong class="text-indigo-600">행(Row)</strong>은 위아래 가로줄! <code class="code-font bg-white px-1 py-0.5 rounded border border-slate-200">s[첫번째]</code></li>
+                    <li><strong class="text-amber-600">열(Column)</strong>은 양옆 세로줄! <code class="code-font bg-white px-1 py-0.5 rounded border border-slate-200">s[두번째]</code></li>
+                </ul>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="restartQuiz()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xl px-8 py-3 rounded-2xl shadow-md transition-all">
+                    다시 도전하기 🔄
+                </button>
+                <button onclick="switchMode('learn')" class="bg-slate-500 hover:bg-slate-600 text-white font-bold text-xl px-8 py-3 rounded-2xl shadow-md transition-all">
+                    개념 다시보기 📚
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-4 text-center text-md border-t border-slate-700">
+        <p>준후쌤과 하는 파이썬 행&열 놀이터 © 2026. 재미있게 코딩을 배워보아요!</p>
+    </footer>
+
+    <!-- JS Audio & Logic -->
+    <script>
+        // Icons Initialization
+        lucide.createIcons();
+
+        // Game State Variables
+        let currentMode = 'learn';
+        let score = 0;
+        let currentQuestionNum = 1;
+        const totalQuestions = 10;
+        
+        let q1TargetRow = 0;
+        let q1TargetCol = 0;
+        let q2TargetRow = 0;
+        let q2TargetCol = 0;
+
+        // Visualizer Grid Data (Match items in HTML)
+        const gridItems = [
+            ['🍎', '🍌', '🍇', '🍒', '🍑'], // Row 0
+            ['🦁', '🐯', '🐰', '🦊', '🐻'], // Row 1
+            ['🚗', '🚌', '🚒', '🚓', '🚲']  // Row 2
+        ];
+
+        // --- SOUND EFFECTS (Web Audio API for No-Dependency Audio) ---
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'success') {
+                    // Ding ding sound
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.15); // E5
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.4);
+                } else if (type === 'fail') {
+                    // Low buzz
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime); // A3
+                    osc.frequency.setValueAtTime(147, ctx.currentTime + 0.1); // D3
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.45);
+                } else if (type === 'complete') {
+                    // Trumpet fanfare
+                    const now = ctx.currentTime;
+                    const notes = [261.63, 329.63, 392.00, 523.25];
+                    notes.forEach((freq, idx) => {
+                        const subOsc = ctx.createOscillator();
+                        const subGain = ctx.createGain();
+                        subOsc.type = 'triangle';
+                        subOsc.frequency.value = freq;
+                        subOsc.connect(subGain);
+                        subGain.connect(ctx.destination);
+                        subGain.gain.setValueAtTime(0, now);
+                        subGain.gain.linearRampToValueAtTime(0.1, now + idx * 0.1);
+                        subGain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.4);
+                        subOsc.start(now + idx * 0.1);
+                        subOsc.stop(now + idx * 0.1 + 0.45);
+                    });
+                }
+            } catch (e) {
+                console.log('Audio Context error: ', e);
+            }
+        }
+
+        // --- MODE SWITCHER ---
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            // Toggle view panels
+            document.getElementById('panel-learn').classList.add('hidden');
+            document.getElementById('panel-quiz1').classList.add('hidden');
+            document.getElementById('panel-quiz2').classList.add('hidden');
+            document.getElementById('panel-gameover').classList.add('hidden');
+
+            // Reset navigation button active states
+            const modes = ['learn', 'quiz1', 'quiz2'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`btn-mode-${m}`);
+                if (btn) {
+                    btn.className = "px-6 py-3 rounded-2xl font-bold text-xl shadow-md transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2 bg-white text-slate-600 hover:bg-slate-50 border border-slate-200";
+                }
+            });
+
+            // Set active design to the selected mode button
+            const activeBtn = document.getElementById(`btn-mode-${mode}`);
+            if (activeBtn) {
+                if (mode === 'learn') {
+                    activeBtn.className = "px-6 py-3 rounded-2xl font-bold text-xl shadow-md transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2 bg-emerald-100 text-emerald-800 border-2 border-emerald-300";
+                } else if (mode === 'quiz1') {
+                    activeBtn.className = "px-6 py-3 rounded-2xl font-bold text-xl shadow-md transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2 bg-indigo-100 text-indigo-800 border-2 border-indigo-300";
+                } else if (mode === 'quiz2') {
+                    activeBtn.className = "px-6 py-3 rounded-2xl font-bold text-xl shadow-md transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2 bg-amber-100 text-amber-800 border-2 border-amber-300";
+                }
+            }
+
+            // Show appropriate panel & Initialize quiz if needed
+            if (mode === 'learn') {
+                document.getElementById('panel-learn').classList.remove('hidden');
+            } else if (mode === 'quiz1') {
+                document.getElementById('panel-quiz1').classList.remove('hidden');
+                initQuiz1();
+            } else if (mode === 'quiz2') {
+                document.getElementById('panel-quiz2').classList.remove('hidden');
+                initQuiz2();
+            }
+        }
+
+        // --- LEARN MODE INTERACTIVITY ---
+        const demoCells = document.querySelectorAll('.demo-cell');
+        demoCells.forEach(cell => {
+            cell.addEventListener('mouseenter', () => {
+                const r = cell.getAttribute('data-row');
+                const c = cell.getAttribute('data-col');
+                
+                // Update demo values
+                document.getElementById('demo-row-idx').textContent = r;
+                document.getElementById('demo-col-idx').textContent = c;
+                
+                // Update Code display
+                document.getElementById('demo-code-row').textContent = `[${r}]`;
+                document.getElementById('demo-code-col').textContent = `[${c}]`;
+
+                // Soft background highlight for corresponding labels
+                cell.classList.add('ring-4', 'ring-emerald-400', 'ring-offset-2');
+            });
+
+            cell.addEventListener('mouseleave', () => {
+                cell.classList.remove('ring-4', 'ring-emerald-400', 'ring-offset-2');
+            });
+        });
+
+        // --- QUIZ MANAGEMENT ---
+        function restartQuiz() {
+            score = 0;
+            currentQuestionNum = 1;
+            document.getElementById('score-value').textContent = score;
+            switchMode('quiz1');
+        }
+
+        // --- QUIZ 1: SELECT GRID CELL LOGIC ---
+        function initQuiz1() {
+            if (currentQuestionNum === 1) {
+                score = 0;
+                document.getElementById('score-value').textContent = score;
+            }
+
+            document.getElementById('q1-num').textContent = currentQuestionNum;
+            
+            // Randomize target
+            q1TargetRow = Math.floor(Math.random() * 3); // 0~2
+            q1TargetCol = Math.floor(Math.random() * 5); // 0~4
+
+            // Update question display
+            document.getElementById('q1-target-row').textContent = `[${q1TargetRow}]`;
+            document.getElementById('q1-target-col').textContent = `[${q1TargetCol}]`;
+
+            // Clear feedback styling
+            const feedback = document.getElementById('q1-feedback');
+            feedback.className = "hidden text-center text-2xl font-bold py-3 rounded-2xl transition-all";
+            
+            // Set up click handlers on grid buttons
+            const q1Btns = document.querySelectorAll('.q1-btn');
+            q1Btns.forEach(btn => {
+                // Clear state from previous answers
+                btn.className = "q1-btn h-16 bg-white border-2 border-slate-200 hover:border-indigo-400 rounded-2xl flex items-center justify-center font-bold text-3xl transition-all shadow-sm transform hover:scale-105";
+                btn.disabled = false;
+                
+                // Remove previous event listeners
+                btn.onclick = () => {
+                    const row = parseInt(btn.getAttribute('data-row'));
+                    const col = parseInt(btn.getAttribute('data-col'));
+                    handleQuiz1Answer(row, col, btn);
+                };
+            });
+        }
+
+        function handleQuiz1Answer(clickedRow, clickedCol, clickedBtn) {
+            // Disable all buttons immediately
+            const q1Btns = document.querySelectorAll('.q1-btn');
+            q1Btns.forEach(btn => btn.disabled = true);
+
+            const feedback = document.getElementById('q1-feedback');
+            feedback.classList.remove('hidden');
+
+            const isCorrect = (clickedRow === q1TargetRow && clickedCol === q1TargetCol);
+
+            if (isCorrect) {
+                playSound('success');
+                score += 10;
+                document.getElementById('score-value').textContent = score;
+                
+                // Success styling
+                clickedBtn.className = "q1-btn h-16 bg-emerald-500 text-white border-4 border-emerald-300 rounded-2xl flex items-center justify-center font-bold text-3xl shadow-lg bounce-custom";
+                feedback.className = "text-center text-2xl font-bold py-3 rounded-2xl bg-emerald-100 text-emerald-800 border border-emerald-300 animate-bounce";
+                feedback.innerHTML = "🎉 와아! 정답이에요! 아주 똑똑한데요? <span class='text-md block font-normal text-emerald-600'>대괄호 순서는 역시 행(가로) ➔ 열(세로)!</span>";
+            } else {
+                playSound('fail');
+                
+                // Highlight incorrect button in red
+                clickedBtn.className = "q1-btn h-16 bg-red-100 border-4 border-red-500 rounded-2xl flex items-center justify-center font-bold text-3xl text-slate-800 shadow-inner";
+                
+                // Highlight the correct answer button in orange/indigo outline to guide the kid
+                const correctBtn = Array.from(q1Btns).find(btn => 
+                    parseInt(btn.getAttribute('data-row')) === q1TargetRow && 
+                    parseInt(btn.getAttribute('data-col')) === q1TargetCol
+                );
+                if (correctBtn) {
+                    correctBtn.className = "q1-btn h-16 bg-indigo-50 border-4 border-indigo-500 text-indigo-700 rounded-2xl flex items-center justify-center font-bold text-3xl shadow-lg animate-pulse";
+                }
+
+                feedback.className = "text-center text-2xl font-bold py-3 rounded-2xl bg-red-50 text-red-800 border border-red-200";
+                feedback.innerHTML = `😢 아쉬워요! 정답은 s<span class="text-indigo-600">[${q1TargetRow}]</span><span class="text-amber-600">[${q1TargetCol}]</span> 이에요.<br><span class="text-lg font-normal text-red-600">힌트: <strong>${q1TargetRow + 1}번째 가로줄</strong>의 <strong>${q1TargetCol + 1}번째 아이템</strong>을 찾아봐요!</span>`;
+            }
+
+            // Move to next question after 2.5 seconds
+            setTimeout(() => {
+                currentQuestionNum++;
+                if (currentQuestionNum <= 5) {
+                    initQuiz1();
+                } else {
+                    // transition to phase 2 (Quiz 2) at Q6-10
+                    switchMode('quiz2');
+                }
+            }, 3000);
+        }
+
+
+        // --- QUIZ 2: INPUT ADRESSES LOGIC ---
+        function initQuiz2() {
+            // Keep question number continuity (6 to 10)
+            document.getElementById('q2-num').textContent = currentQuestionNum;
+
+            // Reset selection dropdowns
+            document.getElementById('q2-input-row').value = "";
+            document.getElementById('q2-input-col').value = "";
+
+            // Choose random target
+            q2TargetRow = Math.floor(Math.random() * 3);
+            q2TargetCol = Math.floor(Math.random() * 5);
+
+            // Get target item (emoji)
+            const targetEmoji = gridItems[q2TargetRow][q2TargetCol];
+            document.getElementById('q2-target-item').textContent = targetEmoji;
+
+            // Clear feedback block
+            const feedback = document.getElementById('q2-feedback');
+            feedback.className = "hidden text-center text-2xl font-bold py-3 rounded-2xl transition-all";
+
+            // Update visual grid in Quiz 2 (highlighting the selected cell with pulse)
+            const q2Cells = document.querySelectorAll('.q2-cell');
+            q2Cells.forEach(cell => {
+                const r = parseInt(cell.getAttribute('data-row'));
+                const c = parseInt(cell.getAttribute('data-col'));
+
+                if (r === q2TargetRow && c === q2TargetCol) {
+                    // Highlight the item to guess
+                    cell.className = "q2-cell h-16 bg-amber-100 border-4 border-amber-400 text-amber-900 rounded-2xl flex items-center justify-center font-bold text-4xl shadow-md bounce-custom ring-4 ring-amber-200";
+                } else {
+                    // Dull other options slightly
+                    cell.className = "q2-cell h-16 bg-white border border-slate-200 opacity-60 rounded-2xl flex items-center justify-center font-bold text-3xl";
+                }
+            });
+        }
+
+        function checkQuiz2Answer() {
+            const inputRow = document.getElementById('q2-input-row').value;
+            const inputCol = document.getElementById('q2-input-col').value;
+
+            // Check if selected
+            if (inputRow === "" || inputCol === "") {
+                const feedback = document.getElementById('q2-feedback');
+                feedback.className = "text-center text-xl font-bold py-2 rounded-2xl bg-amber-100 text-amber-800 border border-amber-200";
+                feedback.textContent = "⚠️ 행과 열을 모두 선택해주세요!";
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            const feedback = document.getElementById('q2-feedback');
+            feedback.classList.remove('hidden');
+
+            const isCorrect = (parseInt(inputRow) === q2TargetRow && parseInt(inputCol) === q2TargetCol);
+
+            if (isCorrect) {
+                playSound('success');
+                score += 10;
+                document.getElementById('score-value').textContent = score;
+
+                feedback.className = "text-center text-2xl font-bold py-3 rounded-2xl bg-emerald-100 text-emerald-800 border border-emerald-300 animate-bounce";
+                feedback.innerHTML = `🎉 완벽해요! 주소를 정확히 맞췄어요! <br><span class="text-lg font-normal text-emerald-600">s[${q2TargetRow}][${q2TargetCol}] 은(는) 진짜로 '${gridItems[q2TargetRow][q2TargetCol]}' 이었답니다!</span>`;
+            } else {
+                playSound('fail');
+
+                feedback.className = "text-center text-2xl font-bold py-3 rounded-2xl bg-red-50 text-red-800 border border-red-200";
+                feedback.innerHTML = `😢 아이쿠! 틀렸어요.<br><span class="text-lg font-normal text-red-600">선택하신 주소는 s[${inputRow}][${inputCol}] 이지만, 정답은 <strong class="text-indigo-600">s[${q2TargetRow}][${q2TargetCol}]</strong> 입니다.</span>`;
+            }
+
+            // Go to next or finish
+            setTimeout(() => {
+                currentQuestionNum++;
+                if (currentQuestionNum <= totalQuestions) {
+                    initQuiz2();
+                } else {
+                    // Show final report
+                    showGameOver();
+                }
+            }, 3000);
+        }
+
+        function showGameOver() {
+            playSound('complete');
+            document.getElementById('panel-quiz1').classList.add('hidden');
+            document.getElementById('panel-quiz2').classList.add('hidden');
+            
+            const gameOverPanel = document.getElementById('panel-gameover');
+            gameOverPanel.classList.remove('hidden');
+
+            // Calculate score out of 100 (10 questions * 10 pts)
+            document.getElementById('final-score').textContent = score;
+        }
+    </script>
+</body>
+</html>
